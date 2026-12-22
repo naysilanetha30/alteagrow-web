@@ -10,6 +10,13 @@ Membuat struktur index.html yang berisi:
 - Katalog produk
 - Informasi kontak
 
+## Progres 2
+Membuat struktur style.css yang berisi:
+- Header
+- Konten
+- Katalog
+Menambahkan gambar logo dan produk
+
 ## Luaran Akhir
 Tautan repository: https://github.com/naysilanetha30/alteagrow-web.git
 Tautan video: menyusul
