@@ -18,6 +18,17 @@
       <h2>Konfirmasi & Data Pengiriman</h2>
       <p>Periksa kembali sayur yang kamu pilih, lalu lengkapi data pengiriman di bawah ini.</p>
 
+      <div class="ringkasan-box">
+        <h3>Ringkasan Pesanan</h3>
+        <ul id="daftar-ringkasan" class="ringkasan-list">
+          <li>Belum ada sayur yang dipilih.</li>
+        </ul>
+        <div class="total-akhir">
+          <span>Total Pembayaran</span>
+          <span id="total-ringkasan">Rp0</span>
+        </div>
+      </div>
+
       <form action="proses.php" method="post">
         <input type="hidden" id="pesan_order" name="pesan" value="">
         <label for="nama">Nama Lengkap</label>
