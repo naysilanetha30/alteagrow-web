@@ -15,9 +15,15 @@ Membuat struktur style.css yang berisi:
 - Header
 - Konten
 - Katalog
-Menambahkan gambar logo dan produk
+- Menambahkan images yang berisi logo dan produk
+
+## Progres 3
+Membuat script.js, menambahkan style.css, dan pesan.html
+- Membuat filter katalog produk
+- Memperbarui styling ringkasan pesanan dan tombol di style.css
+- Struktur halaman dan form pengiriman pesan
 
 ## Luaran Akhir
-Tautan repository: https://github.com/naysilanetha30/alteagrow-web.git
-Tautan video: menyusul
+- Tautan repository: https://github.com/naysilanetha30/alteagrow-web.git
+- Tautan video: menyusul
 
