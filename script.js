@@ -21,3 +21,76 @@ tombolFilter.forEach(function (tombol) {
     });
   });
 });
+
+// Menghitung total otomatis
+const ringkasanTeks = document.querySelector('#ringkasan-teks');
+const btnLanjut = document.querySelector('#btn-lanjut');
+
+function hitungPesanan() {
+  let totalHarga = 0;
+  let totalItem = 0;
+  const items = [];
+
+  daftarProduk.forEach(function (produk) {
+    const qtyEl = produk.querySelector('.nilai-qty');
+    const jumlah = Number(qtyEl.dataset.qty);
+
+    if (jumlah > 0) {
+      const nama = produk.dataset.nama;
+      const harga = Number(produk.dataset.harga);
+      const satuan = produk.dataset.satuan;
+      const subtotal = harga * jumlah;
+
+      totalHarga += subtotal;
+      totalItem += jumlah;
+      items.push({ nama, jumlah, satuan, subtotal });
+    }
+  });
+
+  if (ringkasanTeks) {
+    ringkasanTeks.innerHTML =
+      'Total sementara: <strong>Rp' +
+      totalHarga.toLocaleString('id-ID') +
+      '</strong> (' + totalItem + ' item)';
+  }
+
+  return { totalHarga, totalItem, items };
+}
+
+daftarProduk.forEach(function (produk) {
+  const btnKurang = produk.querySelector('.btn-kurang');
+  const btnTambah = produk.querySelector('.btn-tambah');
+  const qtyEl = produk.querySelector('.nilai-qty');
+
+  if (btnKurang && btnTambah && qtyEl) {
+    btnTambah.addEventListener('click', function () {
+      const sekarang = Number(qtyEl.dataset.qty);
+      qtyEl.dataset.qty = sekarang + 1;
+      qtyEl.textContent = sekarang + 1;
+      hitungPesanan();
+    });
+
+    btnKurang.addEventListener('click', function () {
+      const sekarang = Number(qtyEl.dataset.qty);
+      if (sekarang > 0) {
+        qtyEl.dataset.qty = sekarang - 1;
+        qtyEl.textContent = sekarang - 1;
+        hitungPesanan();
+      }
+    });
+  }
+});
+
+if (btnLanjut) {
+  btnLanjut.addEventListener('click', function () {
+    const hasil = hitungPesanan();
+    if (hasil.totalItem === 0) {
+      alert('Pilih minimal 1 sayur terlebih dahulu.');
+      return;
+    }
+
+    localStorage.setItem('pesanan_alteagrow_json', JSON.stringify(hasil));
+    window.location.href = 'pesan.html';
+  });
+}
+
