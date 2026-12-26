@@ -94,3 +94,28 @@ if (btnLanjut) {
   });
 }
 
+// Menampilkan ringkasan otomatis di form
+const daftarRingkasan = document.querySelector('#daftar-ringkasan');
+const totalRingkasan = document.querySelector('#total-ringkasan');
+const inputPesanOrder = document.querySelector('#pesan_order');
+
+if (daftarRingkasan && totalRingkasan && inputPesanOrder) {
+  const data = localStorage.getItem('pesanan_alteagrow_json');
+
+  if (data) {
+    const pesanan = JSON.parse(data);
+    daftarRingkasan.innerHTML = '';
+    let teksPesan = '';
+
+    pesanan.items.forEach(function (item) {
+        const li = document.createElement('li');
+        li.textContent = item.nama + ' (' + item.jumlah + ' ' + item.satuan + ') - Rp' + item.subtotal.toLocaleString('id-ID');
+        daftarRingkasan.appendChild(li);
+        teksPesan += li.textContent + '\n';
+    });
+
+    const totalTeks = 'Rp' + pesanan.totalHarga.toLocaleString('id-ID');
+    totalRingkasan.textContent = totalTeks;
+    inputPesanOrder.value = teksPesan + 'Total Pembayaran: ' + totalTeks;
+  }
+}
