@@ -27,6 +27,10 @@ Membuat script.js, menambahkan style.css, dan pesan.html
 - Menambahkan fitur menghitung total otomatis di script.js
 - Memperbarui struktur index.html
 
+## Progres 5
+- Menambahkan ringkasan pesanan otomatis di script.js
+- Mengatur tampilan form pengiriman pesan di style.css
+- Membuat proses.php validasi pesanan
 
 ## Luaran Akhir
 - Tautan repository: https://github.com/naysilanetha30/alteagrow-web.git
