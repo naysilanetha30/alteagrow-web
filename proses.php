@@ -47,3 +47,47 @@ if ($errors) {
     http_response_code(422);
 }
 ?>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konfirmasi Pesanan - Alteagrow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-dalam">
+            <h1>Alteagrow</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="kartu">
+            <?php if ($errors): ?>
+                <h2>Periksa kembali isian</h2>
+                <ul>
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= htmlspecialchars($error, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <h2>Pesanan berhasil diterima</h2>
+                <p>Nama: <?= htmlspecialchars($nama, 
+                    ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></p>
+                <p>No. Telepon: <?= htmlspecialchars($telepon,
+                    ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></p>
+                <p>Alamat: <?= htmlspecialchars($alamat,
+                    ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></p>
+                <h2>Rincian Pesanan</h2>
+                <p class="pesan"><?= htmlspecialchars($pesan,
+                    ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></p>
+                <p>Data hanya ditampilkan, tidak disimpan permanen.</p>
+            <?php endif;?>
+        
+            <a href="index.html">Kembali ke beranda</a>
+        </section>
+    </main>
+</body>
+</html> 
+
